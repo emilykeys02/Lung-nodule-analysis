@@ -12,7 +12,7 @@ A 3D convolutional neural network (PyTorch) that decides whether a small cube of
 
 Scans come from the public [LIDC-IDRI](https://www.cancerimagingarchive.net/collection/lidc-idri/) collection, with nodule segmentations in DICOM SEG format, downloaded from the NCI Imaging Data Commons using [`idc-index`](https://github.com/ImagingDataCommons/idc-index). No scans are included in this repository.
 
-I downloaded 141 patients and used 139. Two were skipped (LIDC-IDRI-0325 and LIDC-IDRI-0963) because their segmentation files don't say which CT slice each mask belongs to.
+I downloaded 141 patients and used 139. Two were skipped (LIDC-IDRI-0325 and LIDC-IDRI-0963), an issue occured when downloading that kept failing to download the CT scans.
 
 | Split | Patients | Nodule patches | Non-nodule patches |
 |---|---|---|---|
