@@ -1,0 +1,29 @@
+# Data: CT scans, processed arrays and patches are far too big for GitHub
+data/**
+!data/**/
+# ...but keep the small CSVs that record which patches are in train/val/test
+!data/patches/*.csv
+*.npy
+*.dcm
+
+# Training outputs
+runs/
+models/
+*.pt
+
+# Python / editor
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.spyproject/
+.vscode/
+.venv/
+venv/
+
+# Personal notes and old drafts
+*.docx
+lung-nodule-scripts drafting/
+
+# Windows
+Thumbs.db
+desktop.ini
