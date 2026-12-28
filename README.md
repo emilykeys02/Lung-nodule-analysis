@@ -68,12 +68,6 @@ I trained the same network three times, changing only the crop size:
 
 The smaller the crop, the faster the model learned. The 32³ model passed 0.90 about three times sooner than the 64³ model. Half of the training nodules are about 6 mm across or smaller, so in a 64 mm cube they are a tiny part of the picture, surrounded by blood vessels that look similar.
 
-The 48³ and 64³ models were still improving at 100 epochs, so this shows that 32³ learns faster, not that larger crops can never catch up.
-
-![Precision-recall curves for the three crop sizes](results/pr_curve_by_crop.png)
-
-At a 0.5 threshold, the 32³ model found 53 of 54 nodules, with 18 false alarms from 108 non-nodule patches.
-
 ![Training and validation loss for the three crop sizes](results/loss_by_crop.png)
 
 Training and validation loss fall together, so there is no sign of overfitting. Validation loss is often the lower of the two, probably because dropout, random shifts and flips make the training patches harder.
