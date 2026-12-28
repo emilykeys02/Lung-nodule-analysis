@@ -32,7 +32,7 @@ The split is by patient, so no patient appears in more than one set.
 | 4 | `Scripts/04_split_data.py` | Splits patches roughly 70/15/15, grouped by patient and balanced by label |
 | 5 | `Scripts/05_train.py` | Trains the network, logs to TensorBoard and saves the weights with the best validation AUC |
 
-Patches are saved larger than the network's input so each one can be cropped differently every epoch. In training, the crop is shifted by up to 6 mm on each axis and randomly flipped. In validation it is always centred.
+Patches are saved larger than the network's input so each one can be cropped differently every epoch with an offset. In training, the crop is shifted by up to 6 mm on each axis and randomly flipped. In validation it is always centred.
 
 ```
 ├── Scripts/              pipeline steps 01 to 05, run in order
@@ -66,7 +66,7 @@ I trained the same network three times, changing only the crop size:
 | 48³ | 0.959 | 0.950 | 98 | 70 |
 | 64³ | 0.929 | 0.917 | 98 | 86 |
 
-The smaller the crop, the faster the model learned. The 32³ model passed 0.90 about three times sooner than the 64³ model. Half of the training nodules are about 6 mm across or smaller, so in a 64 mm cube they are a tiny part of the picture, surrounded by blood vessels that look similar.
+The smaller the crop, the faster the model learned. The 32³ model passed 0.90 about three times sooner than the 64³ model. Half of the training nodules are about 6 mm across or smaller, so in a 64 mm cube they are a tiny part of the picture, surrounded by blood vessels that look similar. 32³ crop suits the majory of the smaller nodules, but for the larger nodules this leaves little margin. For future work, using a multi-scaled model that combines 32 and 64 views of the same location following Dou et al. (2017, multi-level contextual 3D CNNs) may caputre a wider range of nodules. Alternatively a size adaptive crop at inference using a segmentation model to estimate nodule extent might be used.
 
 ![Training and validation loss for the three crop sizes](results/loss_by_crop.png)
 
